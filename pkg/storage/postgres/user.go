@@ -63,7 +63,6 @@ func (ps *PostgresStorage) GetActiveTeamMembers(ctx context.Context, teamName st
 
 	args := []interface{}{teamName}
 
-	// Добавляем условия для исключения пользователей.
 	if len(excludeUserIDs) > 0 {
 		query += " AND user_id NOT IN ("
 		for i, excludedID := range excludeUserIDs {
