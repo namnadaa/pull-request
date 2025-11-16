@@ -64,12 +64,15 @@ var (
 	}
 )
 
+// ErrorDetail represents error response details.
+type ErrorDetail struct {
+	Code    ErrorCode `json:"code"`
+	Message string    `json:"message"`
+}
+
 // ApiError structure for HTTP responses.
 type APIError struct {
-	Error struct {
-		Code    ErrorCode `json:"code"`
-		Message string    `json:"message"`
-	} `json:"error"`
+	Error ErrorDetail `json:"error"`
 }
 
 // NewAPIError creates an ApiError from a DomainError.
