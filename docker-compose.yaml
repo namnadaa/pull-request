@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pr-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: pr_service
+    ports: 
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data  
+      - ./initdb:/docker-entrypoint-initdb.d
+    restart: unless-stopped 
+
+  app:
+    build: 
+      context: .
+    container_name: pr-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      STORAGE: postgres
+      DATABASE_URL: "postgres://postgres:password@postgres:5432/pr_service?sslmode=disable"
+
+volumes:
+  pgdata:
